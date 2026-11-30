@@ -46,12 +46,16 @@ Prices are in PKR. `badge` can be `"new"`, `"sale"`, `"low"` or `null`.
 
 ## Adding real product photos
 
-Product artwork is generated from each product's `pattern` and `colors` until you add photos:
+Product artwork is generated from each product's `pattern` and `colors` until you add a photo.
 
-1. Put the image in `public/images/` (e.g. `public/images/bl-101.jpg`).
-2. Add `image: "/images/bl-101.jpg"` to that product in `lib/products.ts`.
+Upload one from the admin: **/admin/products -> Add/Edit -> Product photo**, then drop a file,
+click to browse, or paste a screenshot. Category tiles work the same way in **/admin/categories**.
+The card, gallery, cart and homepage all switch to the photo automatically.
 
-That's it — the card, gallery, cart and homepage all switch to the photo automatically.
+Uploads are stored in the `Upload` table and served by `/api/uploads/<id>` with an immutable
+cache header — the production filesystem is read-only, so they can't live in `public/images/`.
+Limits live in `lib/uploads.ts` (5 MB; JPEG, PNG, WebP, AVIF, GIF, checked by magic bytes).
+The "Paste a link" toggle still accepts a hand-typed path or an external URL.
 
 ## Going live
 

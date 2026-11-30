@@ -5,6 +5,7 @@ import { ApiError, apiSend } from "@/lib/client";
 import { PATTERNS } from "@/lib/validation";
 import type { ApiCategory } from "@/lib/serialize";
 import Swatch from "@/components/Swatch";
+import ImageUpload from "@/components/ImageUpload";
 import type { Pattern } from "@/lib/products";
 
 export interface AdminProduct {
@@ -294,20 +295,13 @@ export default function ProductForm({ product, categories, onClose, onSaved }: P
             </div>
 
             <div className="adm-grid">
-              <div className={fieldClass("image")}>
-                <label htmlFor="p-image">Photo path</label>
-                <input
-                  id="p-image"
-                  value={image}
-                  onChange={(e) => setImage(e.target.value)}
-                  type="text"
-                  placeholder="/images/bl-101.jpg"
-                />
-                <span className="adm-field__hint">
-                  Put the file in <code>public/images/</code>. Blank uses generated artwork.
-                </span>
-                <FieldError name="image" />
-              </div>
+              <ImageUpload
+                label="Product photo"
+                value={image}
+                onChange={setImage}
+                hint="Leave empty to use the generated artwork below."
+                error={fields.image}
+              />
 
               <div className={fieldClass("sizes")}>
                 <label htmlFor="p-sizes">Sizes</label>

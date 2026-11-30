@@ -27,7 +27,11 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     res = await fetch(path, {
       ...init,
       headers: {
-        ...(init?.body ? { "Content-Type": "application/json" } : {}),
+        // FormData sets its own multipart boundary — overriding it breaks the
+        // upload, so only JSON bodies get a content type from here.
+        ...(init?.body && !(init.body instanceof FormData)
+          ? { "Content-Type": "application/json" }
+          : {}),
         ...init?.headers,
       },
     });
@@ -64,3 +68,10 @@ export const apiGet = <T>(path: string) => api<T>(path);
 
 export const apiSend = <T>(path: string, method: "POST" | "PATCH" | "PUT" | "DELETE", body?: unknown) =>
   api<T>(path, { method, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
+
+/** Posts one file as multipart/form-data, e.g. an admin photo upload. */
+export const apiUpload = <T>(path: string, file: File) => {
+  const body = new FormData();
+  body.append("file", file);
+  return api<T>(path, { method: "POST", body });
+};

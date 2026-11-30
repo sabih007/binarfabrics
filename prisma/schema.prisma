@@ -293,3 +293,23 @@ model AdminUser {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 }
+
+// ----------------------------------------------------------------- uploads
+
+/// Photos uploaded from the admin, stored as bytes in Postgres.
+///
+/// The production filesystem is read-only, so an uploaded file can't live in
+/// public/images/. Keeping the bytes here means a photo survives every
+/// redeploy without a third-party bucket. /api/uploads/[id] serves them with
+/// an immutable cache header, so a row is read once per edge and never again.
+model Upload {
+  id        String   @id @default(cuid())
+  /// Original filename, shown when listing uploads.
+  name      String
+  mime      String
+  bytes     Int
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

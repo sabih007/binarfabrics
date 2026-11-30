@@ -322,6 +322,70 @@
 .adm-field__error { font-size: 12px; color: #b91c1c; }
 .adm-field--invalid input, .adm-field--invalid select, .adm-field--invalid textarea { border-color: #b91c1c; }
 
+/* ----------------------------------------------------------------- upload */
+
+.adm-upload__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.adm-upload__head > label { font-size: 12px; font-weight: 600; color: #3b3b42; }
+.adm-upload__link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 11px;
+  color: var(--adm-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.adm-upload__link:hover { color: var(--adm-ink); }
+
+.adm-upload__drop {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  align-content: center;
+  min-height: 112px;
+  padding: 14px;
+  text-align: center;
+  border: 1px dashed #cfcfd5;
+  border-radius: var(--adm-r-md);
+  background: var(--adm-sunken);
+  cursor: pointer;
+}
+.adm-upload__drop:hover, .adm-upload__drop:focus-visible { border-color: var(--adm-ink); }
+.adm-upload__drop.is-dragging { border-color: var(--adm-ink); background: #eef0e4; }
+.adm-upload__drop.is-busy { cursor: progress; }
+.adm-upload__drop strong { font-size: 13px; }
+.adm-upload__drop span { font-size: 11px; color: var(--adm-muted); }
+.adm-upload__types { margin-top: 4px; }
+
+.adm-upload__preview {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-r-md);
+  background: var(--adm-panel);
+}
+.adm-upload__preview img {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--adm-line);
+  background: var(--adm-sunken);
+}
+.adm-upload__meta { display: grid; gap: 8px; min-width: 0; }
+.adm-upload__name {
+  font-size: 12px;
+  color: var(--adm-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.adm-upload__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
 /* ----------------------------------------------------------------- button */
 
 .adm-btn {

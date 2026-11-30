@@ -6,6 +6,7 @@ import { sortIntoTree } from "@/lib/category-tree";
 import { PATTERNS } from "@/lib/validation";
 import type { ApiCategory } from "@/lib/serialize";
 import Swatch from "@/components/Swatch";
+import ImageUpload from "@/components/ImageUpload";
 import type { Pattern } from "@/lib/products";
 
 const slugify = (value: string) =>
@@ -362,17 +363,13 @@ function CategoryForm({
             </div>
 
             <div className="adm-grid">
-              <div className={fieldClass("image")}>
-                <label htmlFor="c-image">Tile photo</label>
-                <input
-                  id="c-image"
-                  value={image}
-                  onChange={(e) => setImage(e.target.value)}
-                  type="text"
-                  placeholder="/images/women.jpg"
-                />
-                <span className="adm-field__hint">Blank uses the generated pattern below.</span>
-              </div>
+              <ImageUpload
+                label="Tile photo"
+                value={image}
+                onChange={setImage}
+                hint="Leave empty to use the generated pattern below."
+                error={fields.image}
+              />
 
               <div className={fieldClass("href")}>
                 <label htmlFor="c-href">Custom link</label>
